@@ -1302,11 +1302,9 @@ function cleanHttpsUrl(raw) {
 
 function buildLeadBrief(lead) {
   if (lead.clipPath) {
-    return `Video file (already cut): ${lead.clipPath}`;
+    return `Edit this video- ${lead.clipPath}`;
   }
-  const rawVideo = cleanHttpsUrl(lead.sourceUrl);
-  const part = lead.clipPart || lead.topic || '';
-  return part ? `Video: ${rawVideo}\nPart to cut: ${part}` : `Video: ${rawVideo}`;
+  return `Edit this video- ${cleanHttpsUrl(lead.sourceUrl)}`;
 }
 
 function handleCopyLeadBrief(markReplied) {
