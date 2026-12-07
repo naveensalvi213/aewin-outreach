@@ -426,6 +426,15 @@ html, body {
   border-color: #e4e4e7;
   background: rgba(244, 244, 245, 0.12);
 }
+.open-btn.edit-brief-btn {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  cursor: pointer;
+}
+.open-btn.copy-all-btn {
+  cursor: pointer;
+}
 
 .handle-mini {
   font-family: 'JetBrains Mono', monospace;
@@ -474,6 +483,7 @@ html, body {
 }
 .action-btn.ig-pill { border-color: rgba(244, 114, 182, 0.55); color: #f9a8d4; background: rgba(225, 48, 108, 0.14); }
 .action-btn.x-pill { border-color: rgba(228, 228, 231, 0.4); color: #f4f4f5; background: rgba(255, 255, 255, 0.08); }
+.action-btn.edit-brief-pill { border-color: rgba(16, 185, 129, 0.6); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
 
 .action-btn, .copy-mini, .ghost-btn {
   border: 1px solid var(--border);
@@ -785,6 +795,13 @@ html, body {
               <a id="openSourceBtn" class="open-btn src-btn hidden" href="#" target="_blank" rel="noopener">
                 <span id="openSourceLabel">Open Source Post</span>
               </a>
+              <button type="button" id="startEditBriefBtn" class="open-btn edit-brief-btn">
+                <span>Start Edit (Copy Brief)</span>
+                <span class="handle-mini">Raw Video + Ref</span>
+              </button>
+              <button type="button" id="copyAllDetailsBtn" class="open-btn copy-all-btn">
+                <span>Copy Lead Details</span>
+              </button>
             </div>
           </div>
 
@@ -824,6 +841,7 @@ html, body {
               <div class="dm2-inner">
                 <textarea id="dm2Box" class="msg-box" rows="3"></textarea>
                 <div class="btn-row end">
+                  <button class="action-btn edit-brief-pill" id="dm2StartEditBtn">Start Edit (Mark Replied + Copy Brief)</button>
                   <button class="action-btn secondary" id="markRepliedBtn">Mark Replied</button>
                   <button class="action-btn primary" data-copy="dm2">Copy DM #2</button>
                 </div>
@@ -1279,6 +1297,50 @@ let editTimer;
     }, 450);
   });
 });
+
+function cleanHttpsUrl(raw) {
+  if (!raw) return 'None';
+  const stripped = String(raw).replace(/^(?:ytapp|igapp|xapp):\/*/i, '').trim();
+  return /^https?:\/\//i.test(stripped) ? stripped : `https://${stripped}`;
+}
+
+function buildLeadBrief(lead, isStartEdit) {
+  const igUrl = lead.instagramUrl || (lead.igHandle ? `https://www.instagram.com/${lead.igHandle.replace(/^@/, '')}/` : 'None');
+  const xUrl = lead.xUrl || (lead.xHandle ? `https://x.com/${lead.xHandle.replace(/^@/, '')}` : 'None');
+  const rawVideo = cleanHttpsUrl(lead.sourceUrl);
+  const header = isStartEdit ? 'START EDIT — LEAD REPLIED YES (Begin Editing)' : 'LEAD DETAILS';
+  const notesVal = (el('notesInput')?.value || lead.notes || '').trim();
+  return [
+    header,
+    `Lead: ${lead.name} (@${lead.handle})`,
+    `Offer: ${lead.deal === 'automates' ? 'Aewin Automates ($400)' : 'Video Editing ($400)'} (${lead.platform === 'instagram' ? 'Instagram' : 'Twitter / X'})`,
+    `Niche: ${lead.niche}`,
+    `Followers / Subs: ${lead.followers}`,
+    `Topic: ${lead.topic}`,
+    `Raw Video / Source URL: ${rawVideo}`,
+    `Instagram: ${igUrl}`,
+    `Twitter / X: ${xUrl}`,
+    `Comment Sent: ${el('commentBox')?.value || lead.comment || ''}`,
+    `DM #1 (What We Promised): ${el('dm1Box')?.value || lead.dm1 || ''}`,
+    `DM #2 (Delivery + Pitch): ${el('dm2Box')?.value || lead.dm2 || ''}`,
+    `Notes: ${notesVal || 'None'}`,
+    `Reference / Edit Instructions: [Paste reference reel / timestamp / style instructions here]`
+  ].join('\n');
+}
+
+function handleCopyLeadBrief(markReplied) {
+  const lead = state.leads.find(l => l.id === state.selectedId) || (state.allLeads || []).find(l => l.id === state.selectedId);
+  if (!lead) return;
+  const text = buildLeadBrief(lead, markReplied);
+  copyText(text, markReplied ? 'EDIT BRIEF (MARKED REPLIED)' : 'LEAD DETAILS');
+  if (markReplied && lead.status !== 'booked') {
+    patchLead(lead.id, { status: 'replied' });
+  }
+}
+
+el('startEditBriefBtn')?.addEventListener('click', () => handleCopyLeadBrief(true));
+el('dm2StartEditBtn')?.addEventListener('click', () => handleCopyLeadBrief(true));
+el('copyAllDetailsBtn')?.addEventListener('click', () => handleCopyLeadBrief(false));
 
 // Mobile & Desktop navigation
 el('mobileBackBtn').addEventListener('click', () => appShell.classList.remove('mobile-detail-open'));
