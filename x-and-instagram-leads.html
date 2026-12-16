@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X and Instagram leads</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #0b0b0d;
+  --surface: #121216;
+  --surface-hover: #18181d;
+  --border: #232329;
+  --text: #f4f4f6;
+  --text-muted: #9a9aa6;
+  --text-dim: #666672;
+  --accent: #f4f4f6;
+  --accent-text: #0b0b0d;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.topbar {
+  height: 52px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+}
+
+.brand {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.progress-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+.queue-rail {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.rail-controls {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tab {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.tab.is-active {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.toggle-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.toggle-pending input {
+  accent-color: var(--text);
+}
+
+.lead-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.lead-row {
+  width: 100%;
+  text-align: left;
+  padding: 10px 10px;
+  border-radius: 7px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.lead-row:hover {
+  background: var(--surface);
+}
+
+.lead-row.is-selected {
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.lead-row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.lead-row-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lead-row-name {
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lead-row-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.platform-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: var(--text-dim);
+}
+
+.status-dot.is-sent {
+  background: var(--ok);
+}
+
+.status-dot.is-skipped {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--text-dim);
+}
+
+.focus-pane {
+  padding: 32px 40px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.composer {
+  width: 100%;
+  max-width: 680px;
+}
+
+.lead-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lead-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.platform-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.lead-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lead-handle {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.lead-handle:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.lead-role {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lead-status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+.lead-status.is-sent {
+  color: var(--ok);
+}
+
+.lead-why {
+  margin: 16px 0 24px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.lead-why a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.message-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.char-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #464652;
+}
+
+.action-bar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.action-primary-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-primary {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+}
+
+.btn-ghost {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.shortcut-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.feedback-line {
+  min-height: 20px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ok);
+}
+
+.feedback-line.is-error {
+  color: var(--warn);
+}
+
+.empty-state {
+  max-width: 420px;
+  margin-top: 64px;
+  text-align: left;
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.empty-meta {
+  margin: 6px 0 20px;
+  color: var(--text-muted);
+}
+
+.empty-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.import-dialog {
+  width: min(560px, 92vw);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.import-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.dialog-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dialog-note {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.dialog-note code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.dialog-foot {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 820px) {
+  .topbar {
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: 260px 1fr;
+  }
+
+  .queue-rail {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .focus-pane {
+    padding: 20px;
+  }
+
+  .shortcut-hint {
+    display: none;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="brand">X and Instagram leads</h1>
+        <span class="progress-text" id="progressText">0 / 0 sent</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="tabs" role="tablist" aria-label="Campaign">
+          <button class="tab is-active" data-deal="all" type="button">Stamp Card (30)</button>
+        </div>
+        <button class="btn-ghost" id="btnImportOpen" type="button">Import leads</button>
+        <button class="btn-ghost" id="btnReset" type="button">Reset queue</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="queue-rail" aria-label="Lead queue">
+        <div class="rail-controls">
+          <div class="tabs" role="tablist" aria-label="Platform filter">
+            <button class="tab is-active" data-platform="all" type="button">All</button>
+            <button class="tab" data-platform="x" type="button">X</button>
+            <button class="tab" data-platform="instagram" type="button">Instagram</button>
+          </div>
+          <label class="toggle-pending">
+            <input type="checkbox" id="onlyPending" checked />
+            <span>Pending only</span>
+          </label>
+        </div>
+
+        <ul class="lead-list" id="leadList"></ul>
+      </aside>
+
+      <section class="focus-pane" id="focusPane" aria-live="polite">
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title" id="emptyTitle">Queue complete</p>
+          <p class="empty-meta" id="emptyMeta"></p>
+          <div class="empty-actions">
+            <button class="btn-secondary" id="btnShowAll" type="button">Show completed leads</button>
+            <button class="btn-ghost" id="btnResetFromEmpty" type="button">Reset queue</button>
+          </div>
+        </div>
+
+        <div class="composer" id="composer" hidden>
+          <div class="lead-head">
+            <div class="lead-identity">
+              <div class="lead-title-row">
+                <span class="platform-tag" id="leadPlatform">X</span>
+                <h2 class="lead-name" id="leadName"></h2>
+                <a class="lead-handle" id="leadHandleLink" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <p class="lead-role" id="leadRole"></p>
+            </div>
+            <span class="lead-status" id="leadStatus">Pending</span>
+          </div>
+
+          <p class="lead-why" id="leadWhy"></p>
+
+          <div class="message-block">
+            <div class="message-meta">
+              <div class="tabs" role="tablist" aria-label="Message template">
+                <button class="tab is-active" data-msg="dm1" type="button">DM #1</button>
+                <button class="tab" data-msg="comment" type="button">Comment</button>
+                <button class="tab" data-msg="dm2" type="button">DM #2</button>
+                <button class="tab" data-msg="followup4" type="button">+4d</button>
+                <button class="tab" data-msg="followup10" type="button">+10d</button>
+              </div>
+              <span class="char-count" id="charCount">0 chars</span>
+            </div>
+            <textarea id="messageInput" rows="8" spellcheck="true"></textarea>
+          </div>
+
+          <div class="action-bar">
+            <div class="action-primary-group">
+              <button class="btn-primary" id="btnCopyOpen" type="button">Copy &amp; Open DM</button>
+              <button class="btn-secondary" id="btnMarkSent" type="button">Mark Sent &amp; Next</button>
+              <button class="btn-ghost" id="btnSkip" type="button">Skip</button>
+              <button class="btn-ghost" id="btnCopyVideo" type="button">Copy Video</button>
+            </div>
+            <span class="shortcut-hint">Ctrl+Enter to open &middot; Ctrl+Shift+Enter to mark sent</span>
+          </div>
+
+          <p class="feedback-line" id="feedbackLine" role="status"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="import-dialog" id="importDialog">
+    <form method="dialog" class="import-form" id="importForm">
+      <div class="dialog-head">
+        <h2>Import leads</h2>
+        <button class="btn-ghost" id="btnImportClose" type="button">Close</button>
+      </div>
+      <p class="dialog-note">Paste JSON array or CSV (<code>platform,name,handle,role,why,message</code>).</p>
+      <textarea id="importInput" rows="10" placeholder='[{"platform":"x","name":"Jane Doe","handle":"janedoe","role":"Founder","why":"Posted video edit thread","message":"Hey Jane..."}]'></textarea>
+      <div class="dialog-foot">
+        <label class="toggle-pending">
+          <input type="checkbox" id="replaceExisting" />
+          <span>Replace current queue</span>
+        </label>
+        <button class="btn-primary" id="btnImportSubmit" type="submit">Add to queue</button>
+      </div>
+      <p class="feedback-line" id="importFeedback"></p>
+    </form>
+  </dialog>
+
+  <script>
+window.__EMBEDDED_LEADS__ = {"updatedAt": "2026-12-16T06:30:00Z", "leads": [{"id": "stamp_x_01_glowexpresswash", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Glow Car Wash", "niche": "Express Car Wash \u00b7 NJ", "handle": "GlowExpressWash", "igHandle": "", "xHandle": "GlowExpressWash", "followers": "177 X", "lastActive": "2026-12-13", "topic": "Sunday slide thru the wash & set yourself up for the week", "sourceUrl": "https://x.com/GlowExpressWash/status/2132208608456917473", "instagramUrl": "", "xUrl": "https://x.com/GlowExpressWash", "comment": "Edison or Long Branch usually packed first on Sunday mornings?", "dm1": "Saw your Sunday wash post \u2014 for drivers who skip the monthly unlimited pass, do you give them any punch card for single washes? I make phone-wallet stamp cards (sits right next to Apple Pay) so casual Sunday drivers actually come back for wash #5.", "dm2": "Put together a Glow Car Wash sample pass with your colors \u2014 takes 5 seconds to scan on your phone. Want me to drop it?", "followup4": "Hey Glow team, bumping this once in case it got buried. Still have that sample pass on my screen if you want a look.", "followup10": "All good if unlimited plans are your only focus right now. Ping me anytime if you ever test single-wash rewards.", "status": "todo", "notes": "Verified X post 2026-12-13 | New Jersey express car wash (4 locations)"}, {"id": "stamp_x_02_risingtidewash", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Rising Tide Car Wash", "niche": "Car Wash \u00b7 Florida", "handle": "RisingTideWash", "igHandle": "", "xHandle": "RisingTideWash", "followers": "1,097 X", "lastActive": "2026-12-10", "topic": "Sunny day & spotless car \u2014 seeing familiar faces", "sourceUrl": "https://x.com/RisingTideWash/status/2131072263596417364", "instagramUrl": "", "xUrl": "https://x.com/RisingTideWash", "comment": "Really respect what your crew has built in Florida \u2014 familiar faces at the bay make all the difference.", "dm1": "Huge fan of your mission down in Florida. Those familiar faces you tweeted about got me thinking \u2014 if a regular doesn't want to download an app, a 1-scan QR stamp card inside Apple or Google Wallet (e.g. 8th wash free) is super easy for your crew to stamp at the lane. Ever tried something like that?", "dm2": "Mocked up a Rising Tide Wallet card with a rotating 20-second counter QR so nobody can share screenshots. Want to test it on your phone?", "followup4": "Circling back lightly here \u2014 happy to send that Rising Tide card preview whenever you have a spare minute.", "followup10": "Wishing the whole crew a busy December! Door's always open if you ever want to try a Wallet stamp card.", "status": "todo", "notes": "Verified X post 2026-12-10 | Florida community-first car wash"}, {"id": "stamp_x_03_cobblestoneauto", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Cobblestone Auto Spa", "niche": "Car Wash & Auto Detail \u00b7 AZ/CO", "handle": "CobblestoneAuto", "igHandle": "", "xHandle": "CobblestoneAuto", "followers": "2,094 X", "lastActive": "2026-12-09", "topic": "Holiday season auto wash & detail coverage", "sourceUrl": "https://x.com/CobblestoneAuto/status/2130764268148531425", "instagramUrl": "", "xUrl": "https://x.com/CobblestoneAuto", "comment": "Winter desert dust + holiday road trips definitely keep the bays busy this week.", "dm1": "Random question for your marketing folks: a lot of drivers refuse another subscription, so do you offer a digital punch card for pay-as-you-go wash & oil-change visits? Happy to show a quick Apple Wallet mockup if you're open to it.", "dm2": "Just built a Cobblestone Wallet pass concept (6 washes -> free interior detail upgrade). Mind if I send the preview link?", "followup4": "Checking back once \u2014 curious if you've tested non-membership Wallet punch cards across your AZ/CO spots.", "followup10": "Wrapping up my notes here. Reach out anytime if you want a quick Wallet prototype for detailing/oil-change retention.", "status": "todo", "notes": "Verified X post 2026-12-09 | Car Wash, Oil Change & Auto Detail"}, {"id": "stamp_x_04_hairbarnyc", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Hair Bar NYC", "niche": "Hair Salon \u00b7 NYC & FL", "handle": "HairBarNYC", "igHandle": "", "xHandle": "HairBarNYC", "followers": "3,947 X", "lastActive": "2026-12-09", "topic": "Holiday calendar filling up \u2014 keratin, color & smoothing", "sourceUrl": "https://x.com/HairBarNYC/status/2130709774291361838", "instagramUrl": "", "xUrl": "https://x.com/HairBarNYC", "comment": "The December keratin rush is no joke \u2014 smart calling it out before slots vanish.", "dm1": "Hey Hair Bar NYC! December is obviously packed, but January slows down fast for salons. Have you ever used an Apple Wallet VIP card that sits on clients' phones and pings their lock screen 6 weeks after a keratin or color visit?", "dm2": "Made a Hair Bar NYC sample pass with a 42-day smoothing refresh reminder + a halfway blowout perk. Want to add it to your iPhone and test it?", "followup4": "Just nudging this up \u2014 keeping January chairs full gets way easier when clients already carry your pass in Wallet.", "followup10": "Happy holidays to the NY & FL teams! Message anytime if you want to play with a Wallet loyalty pass in Q1.", "status": "todo", "notes": "Verified X post 2026-12-09 | Keratin, balayage & salon services"}, {"id": "stamp_x_05_quickquack", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Quick Quack Car Wash", "niche": "Express Car Wash", "handle": "quickquack", "igHandle": "", "xHandle": "quickquack", "followers": "4,023 X", "lastActive": "2026-12-10", "topic": "When does Mariah Carey officially enter your car playlist?", "sourceUrl": "https://x.com/quickquack/status/2131054656130338941", "instagramUrl": "", "xUrl": "https://x.com/quickquack", "comment": "Nov 1st at midnight, full volume inside the tunnel where nobody can judge.", "dm1": "Haha that Mariah tweet landed. On a practical note \u2014 do you guys run anything like a phone-wallet punch card for one-off drivers who won't sign up for a monthly plan, or is it strictly unlimited memberships?", "dm2": "Sent over a quick idea in my head: 5 single washes in Apple Wallet -> free ceramic wax upgrade. Want to see a branded mockup?", "followup4": "Light bump here \u2014 curious if promo teams ever run Wallet punch cards for non-members.", "followup10": "No sweat if you're strictly focused on unlimited plans! Have a great holiday week.", "status": "todo", "notes": "Verified X post 2026-12-10 | Express Car Wash"}, {"id": "stamp_x_06_pallmallbarbers", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Pall Mall Barbers", "niche": "Barbershop \u00b7 London & NYC", "handle": "PallMallBarbers", "igHandle": "", "xHandle": "PallMallBarbers", "followers": "7,326 X", "lastActive": "2026-12-14", "topic": "Meet Liene at Oxford Circus \u2014 classic & textured cuts", "sourceUrl": "https://x.com/PallMallBarbers/status/2132506950592340202", "instagramUrl": "", "xUrl": "https://x.com/PallMallBarbers", "comment": "Spotlight posts on individual barbers like Liene are great \u2014 helps first-timers know whose chair to book at Oxford Circus.", "dm1": "Saw Liene's feature at Oxford Circus. Curious how you handle repeat walk-ins between cuts \u2014 paper card, booking app, or nothing? A dark-and-gold Apple Wallet card that nudges guys every 4 weeks when their fade grows out is ridiculously effective for classic shops.", "dm2": "Designed a quick Pall Mall Barbers 1896 Wallet pass (10th cut free, 28-day tidy-up ping). Want me to drop the link so you can preview it?", "followup4": "Bumping once for the Pall Mall team \u2014 happy to share that Oxford Circus Wallet card sample if you want a look.", "followup10": "Last note on this from me. Wishing all your London & NYC chairs a brilliant December!", "status": "todo", "notes": "Verified X post 2026-12-14 | Barbershop Est. 1896"}, {"id": "stamp_x_07_obywinni", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Winni Nails Studio", "niche": "Nail Technician \u00b7 Manicure/Pedicure", "handle": "Obywinni", "igHandle": "", "xHandle": "Obywinni", "followers": "7,944 X", "lastActive": "2026-12-10", "topic": "Gel set retention over a full month (Nov 7 to Dec 10)", "sourceUrl": "https://x.com/Obywinni/status/2130910185103270151", "instagramUrl": "", "xUrl": "https://x.com/Obywinni", "comment": "Nov 7 to Dec 10 on pure gel with zero lifting is unreal work.", "dm1": "Winni! That 33-day gel retention photo deserves a medal. Since your clients already come back every 3\u20134 weeks for refills, have you ever thought about giving them a digital stamp card right in their phone wallet (free cuticle oil on visit 4, free set on visit 8) so they never book elsewhere?", "dm2": "I can whip up a cute custom nail stamp card in your colors with an automatic 28-day refill reminder. Want to see a sample on your phone?", "followup4": "Hey Winni, just floating this back up in case December DMs buried it \u2014 happy to send a sample nail Wallet card anytime.", "followup10": "Hope your December calendar stays booked out! Reach out whenever if you'd like to try a digital stamp card.", "status": "todo", "notes": "Verified X post 2026-12-10 | Nail technician with strong client retention"}, {"id": "stamp_x_08_thedragonstea", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "The Dragon's Treasure", "niche": "Specialty Tea & Roast Shop", "handle": "thedragonstea", "igHandle": "", "xHandle": "thedragonstea", "followers": "8,758 X", "lastActive": "2026-12-15", "topic": "Roasting own beans & $20 12oz pricing vs $25 markups", "sourceUrl": "https://x.com/thedragonstea/status/2132854568895578361", "instagramUrl": "", "xUrl": "https://x.com/thedragonstea", "comment": "Really appreciated the honest math on $20/12oz \u2014 stacking coupon codes quietly wrecks small roasters.", "dm1": "Your thread on discount codes eating small roaster margins hit the nail on the head. One thing that protects margin way better than 15-20% promo codes is a phone-wallet stamp card (buy 8 bags, get a bonus pouch on #8) \u2014 customers feel rewarded without you discounting every single order.", "dm2": "Put together a quick Dragon's Treasure Wallet pass demo if you want to see how repeat buyers collect stamps with zero extra app.", "followup4": "Following up once on that margin thought \u2014 digital stamp cards beat constant coupon stacking any day. Want the sample link?", "followup10": "Keep roasting great tea & coffee! Ping me anytime if you ever test a Wallet loyalty pass.", "status": "todo", "notes": "Verified X post 2026-12-15 | Tea & self-roasting coffee brand"}, {"id": "stamp_x_09_spillersrecords", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Spillers Records", "niche": "Indie Record Shop \u00b7 Cardiff UK", "handle": "spillersrecords", "igHandle": "", "xHandle": "spillersrecords", "followers": "21,668 X", "lastActive": "2026-12-15", "topic": "CMAT Euro-Country 10-inch vinyl release in stock now", "sourceUrl": "https://x.com/spillersrecords/status/2132898749114364221", "instagramUrl": "", "xUrl": "https://x.com/spillersrecords", "comment": "That St Anne's Park live 10\" looks gorgeous \u2014 Morgan Arcade always has the best stock.", "dm1": "Afternoon Spillers crew! Loved seeing the CMAT 10\" in stock. Quick thought for your Cardiff regulars: do you still use paper loyalty cards at the till? You can put a Spillers 1894 stamp card straight into customers' Apple/Google Wallet (one quick QR scan, 10th LP gets \u00a310 off, zero app needed).", "dm2": "Made a vintage Spillers 1894 Wallet card mockup with a tiny vinyl stamp icon. Happy to send the preview link if you'd like to scan it.", "followup4": "Gentle nudge for the Cardiff team \u2014 would love to show you that Spillers Wallet pass sample if you've got 20 seconds.", "followup10": "Hope Christmas vinyl orders are flying in Morgan Arcade! Reach out in the new year if a digital punch card ever sounds useful.", "status": "todo", "notes": "Verified X post 2026-12-15 | World's oldest record shop Est. 1894"}, {"id": "stamp_x_10_thepbs", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "The Petersfield Bookshop", "niche": "Indie Bookshop \u00b7 Hampshire UK", "handle": "The_PBS", "igHandle": "", "xHandle": "The_PBS", "followers": "25,382 X", "lastActive": "2026-12-09", "topic": "Ephemeral T.S. Eliot & The Criterion items in today", "sourceUrl": "https://x.com/The_PBS/status/2130705919797268582", "instagramUrl": "", "xUrl": "https://x.com/The_PBS", "comment": "An original Criterion issue with Eliot's Nightwood review is such a special shelf find.", "dm1": "Morning Petersfield Bookshop \u2014 that T.S. Eliot Criterion find was wonderful. Do you run a stamp card for locals who buy books in the shop every month? Putting a classic cream-and-ink punch card inside Apple/Google Wallet gives people a fun reason to buy local instead of defaulting to Amazon.", "dm2": "Drafted a Petersfield Bookshop Wallet pass preview (8 visits -> \u00a310 book voucher + halfway canvas tote). Want to see how it looks on a phone?", "followup4": "Quick bump in case shop emails/DMs buried this \u2014 happy to drop that sample indie bookshop Wallet card anytime.", "followup10": "Wishing the shop a wonderful Christmas season! Always happy to send that demo over if you want a look later.", "status": "todo", "notes": "Verified X post 2026-12-09 | Historic UK independent bookshop"}, {"id": "stamp_x_11_residentmusic", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Resident Music", "niche": "Indie Record Store \u00b7 Brighton UK", "handle": "residentmusic", "igHandle": "", "xHandle": "residentmusic", "followers": "29,670 X", "lastActive": "2026-12-15", "topic": "Added late acoustic performance with Brooke Combe after first show sold out", "sourceUrl": "https://x.com/residentmusic/status/2132883737281221042", "instagramUrl": "", "xUrl": "https://x.com/residentmusic", "comment": "Selling out the first Brooke Combe show that fast says everything \u2014 brilliant move adding the late acoustic set.", "dm1": "Saw you had to add a second Brooke Combe slot in Brighton! When gig-goers walk in for an instore, giving them a 1-tap Apple Wallet stamp card at the till (plus a bonus stamp for coming to live nights) is a cool way to turn one-off ticket buyers into regular vinyl shoppers.", "dm2": "Put together a Resident Music Wallet pass mockup so your till staff can test scanning it in 15 seconds. Want me to drop the link?", "followup4": "Hey Brighton crew \u2014 quick bump on the Resident Wallet stamp pass idea in case instores kept you flat out.", "followup10": "All good if December is non-stop! Ping me anytime in January if you want to test a Wallet card for instore gig-goers.", "status": "todo", "notes": "Verified X post 2026-12-15 | Brighton indie record store"}, {"id": "stamp_x_12_scooterscoffee", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Scooter's Coffee", "niche": "Drive-Thru Coffee Shop", "handle": "scooterscoffee", "igHandle": "", "xHandle": "scooterscoffee", "followers": "17,508 X", "lastActive": "2026-12-10", "topic": "Candy cane chaos mocha sun / santa's cookie latte moon / sleighcation smoothie rising", "sourceUrl": "https://x.com/scooterscoffee/status/2131083546484003326", "instagramUrl": "", "xUrl": "https://x.com/scooterscoffee", "comment": "Santa's Cookie Latte moon is calling me out before 8am.", "dm1": "That big-three holiday drink tweet was gold. Random question: a lot of morning commuters refuse to download another coffee app \u2014 have your local stores ever tested a zero-app Apple Wallet stamp card at the drive-thru window for afternoon slump double stamps?", "dm2": "Mocked up a quick Apple Wallet coffee card (2-stamp head start + 2:30 PM double-stamp alert). Want to see how it runs on an iPhone?", "followup4": "Light bump here in case your social queue moves fast \u2014 happy to send that zero-app Wallet preview anytime.", "followup10": "Last check-in from me! Hope the holiday drive-thru rush is booming.", "status": "todo", "notes": "Verified X post 2026-12-10 | Drive-thru coffee shop"}, {"id": "stamp_x_13_berriescakesss", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Berries Cakes & Pastries", "niche": "Bakery & Custom Cakes", "handle": "Berriescakesss", "igHandle": "", "xHandle": "Berriescakesss", "followers": "1,025 X", "lastActive": "2026-12-14", "topic": "Bakery open for the week \u2014 cakes, pastries, banana bread & yoghurt parfait", "sourceUrl": "https://x.com/Berriescakesss/status/2132337512924237901", "instagramUrl": "", "xUrl": "https://x.com/Berriescakesss", "comment": "Banana bread and yoghurt parfait on the same weekly menu is dangerous in the best way.", "dm1": "Your weekly bake menu looks so good! For people who order parfaits or banana bread every single week, do you track repeat orders on a digital stamp card yet? Customers love seeing stamps fill up on their phone toward a free treat on order #6.", "dm2": "I can set up a simple Berries Cakes digital stamp card preview for you in a minute \u2014 no app needed for your buyers. Want to take a look?", "followup4": "Hey! Quick bump \u2014 would love to show you how a phone stamp card boosts weekly repeat orders for bakeries.", "followup10": "Wishing you sell-out bake weeks ahead! Message anytime if you ever want a digital stamp card.", "status": "todo", "notes": "Verified X post 2026-12-14 | Local bakery & confectioneries"}, {"id": "stamp_x_14_normanrecords", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Norman Records", "niche": "Indie Record Store \u00b7 Leeds UK", "handle": "normanrecords", "igHandle": "", "xHandle": "normanrecords", "followers": "48,768 X", "lastActive": "2026-12-15", "topic": "This Week's Best Preorders (Racing Mount Pleasant, Mandrake Handshake, etc.)", "sourceUrl": "https://x.com/normanrecords/status/2132838085440544986", "instagramUrl": "", "xUrl": "https://x.com/normanrecords", "comment": "Your weekly preorder picks never miss \u2014 Racing Mount Pleasant & Work Money Death is a top combo.", "dm1": "Big fan of the Leeds preorder roundups. Quick idea for your repeat vinyl collectors: an Apple & Google Wallet stamp card (collect a stamp per order/pickup, unlock a \u00a310 credit at 8 stamps, and get quiet lock-screen nudges on big preorder Fridays). Worth a 15-sec peek?", "dm2": "Put together a Norman Records Wallet pass mockup so you can see how clean it looks on a phone lock screen. Want the link?", "followup4": "Quick bump \u2014 happy to share that Norman Records Wallet card preview if your team wants a look.", "followup10": "All good if preorders have you flat out this week! Reach out anytime if you want to test Wallet loyalty.", "status": "todo", "notes": "Verified X post 2026-12-15 | Leeds indie vinyl store"}, {"id": "stamp_x_15_banquetrecords", "batch": "today", "deal": "stamp-card", "platform": "x", "name": "Banquet Records", "niche": "Indie Record Store & Events \u00b7 Kingston UK", "handle": "BanquetRecords", "igHandle": "", "xHandle": "BanquetRecords", "followers": "84,867 X", "lastActive": "2026-12-15", "topic": "Sienna Spiro signed 12-inch print + Phoebe Bridgers night at Bacchus", "sourceUrl": "https://x.com/BanquetRecords/status/2132875055222681975", "instagramUrl": "", "xUrl": "https://x.com/BanquetRecords", "comment": "A personalised signed 12\" print with the album is such a thoughtful touch for fans.", "dm1": "Kingston crew \u2014 love the signed Sienna Spiro print idea. Between the shop counter and Bacchus nights, have you ever tested a zero-app Apple Wallet stamp card? Fans scan once at the door or till, grab bonus stamps on show nights, and unlock merch/store credit after 8 visits.", "dm2": "Mocked up a Banquet Records Wallet pass with show-night bonus stamps and a 20s rotating till QR. Want me to send the preview?", "followup4": "Bumping once in case DMs are slammed with Kingston show bookings \u2014 happy to drop that Banquet Wallet pass anytime.", "followup10": "Last ping from me! Have a massive run of shows into Christmas.", "status": "todo", "notes": "Verified X post 2026-12-15 | Kingston indie record shop"}, {"id": "stamp_ig_01_karuncafe", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Karun Cafe", "niche": "Specialty Coffee \u00b7 Denver CO", "handle": "karuncafe", "igHandle": "karuncafe", "xHandle": "", "followers": "1,137 IG", "lastActive": "2026-12-09", "topic": "Open every day until Christmas Eve at Cherry Creek Holiday Market", "sourceUrl": "https://www.instagram.com/p/DgtWfABu8rE/", "instagramUrl": "https://www.instagram.com/karuncafe/", "xUrl": "", "comment": "Every single day at Cherry Creek Holiday Market until Christmas Eve is wild \u2014 hope you're keeping the espresso flowing!", "dm1": "Saw you're at Cherry Creek Holiday Market through Christmas Eve! Most market visitors are one-time passersby unless you stay in their pocket after they walk away. Putting a small QR at the stand that saves a Karun Cafe stamp card into their Apple Wallet (with 2 free starter stamps) brings them back after the holidays. Want to see a mockup?", "dm2": "Threw together a Karun Cafe Wallet stamp card with a 2-stamp head start so market shoppers feel hooked on cup #1. Want to scan it on your phone?", "followup4": "Hey Karun Cafe \u2014 bumping once before the weekend market rush. Happy to send that sample Wallet pass over.", "followup10": "Hope Cherry Creek Holiday Market is crushing it for you! Message anytime if you want a phone-wallet stamp card for regulars.", "status": "todo", "notes": "Verified IG post 2026-12-09 | Denver coffee at Cherry Creek Holiday Market"}, {"id": "stamp_ig_02_geminitwins", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Gemini Twins Bakery", "niche": "Sourdough Bakery \u00b7 La Mesa CA", "handle": "gemini_twins_bakery", "igHandle": "gemini_twins_bakery", "xHandle": "", "followers": "2,260 IG", "lastActive": "2026-12-16", "topic": "Fresh-baked sourdough crust at Lakeside Farmers Market this Thursday", "sourceUrl": "https://www.instagram.com/p/Dg_WuqRyE7p/", "instagramUrl": "https://www.instagram.com/gemini_twins_bakery/", "xUrl": "", "comment": "That blistered crust is begging for salted butter \u2014 good luck at Lakeside Thursday!", "dm1": "That sourdough loaf at Lakeside Farmers Market looks unreal. Quick ask \u2014 do you hand out paper punch cards at the booth? They always get crumpled in tote bags, whereas an Apple/Google Wallet stamp card lets regulars scan once at your stall and earn a free loaf on visit 8. Mind if I mock one up for Gemini Twins?", "dm2": "Made a warm-cream Gemini Twins Sourdough Wallet pass on my phone so you can see how clean it looks. Want the test link?", "followup4": "Quick bump before Thursday's Lakeside market \u2014 would love to show you that Gemini Twins digital stamp card.", "followup10": "Wishing you early sell-outs every Thursday! Let me know anytime if you want to ditch paper punch cards.", "status": "todo", "notes": "Verified IG post 2026-12-16 | La Mesa sourdough bakery"}, {"id": "stamp_ig_03_liliandcata", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Lili and Cata", "niche": "Nail Salon & Wine Bar \u00b7 Brooklyn NY", "handle": "liliandcata", "igHandle": "liliandcata", "xHandle": "", "followers": "2,714 IG", "lastActive": "2026-12-13", "topic": "Save the Greenpoint Water Tower community post", "sourceUrl": "https://www.instagram.com/p/Dg5cd_2ylBy/", "instagramUrl": "https://www.instagram.com/liliandcata/", "xUrl": "", "comment": "Greenpoint really wouldn't feel the same without that water tower \u2014 glad you're sharing the petition.", "dm1": "Love the Greenpoint community pride on your page. Totally different topic for the nail saloon + wine bar: do you give regulars any loyalty stamp card right now? An Apple Wallet card (free cuticle oil or glass halfway, free mani on #8, plus an automatic 28-day refill ping) fits a boutique spot way better than plastic cards.", "dm2": "Mocked up a blush-and-burgundy Lili and Cata Apple Wallet card with a 28-day nail refill nudge. Want me to send it so you can preview it?", "followup4": "Hey Lili & Cata team, quick bump \u2014 curious if you'd like to peek at that Greenpoint nail + wine Wallet pass mockup.", "followup10": "No pressure at all! Keep holding down Greenpoint \u2014 ping me anytime if you ever want a sleek Wallet stamp card.", "status": "todo", "notes": "Verified IG post 2026-12-13 | Eco-friendly nail saloon & wine bar in Brooklyn"}, {"id": "stamp_ig_04_coffeegraph", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Coffeegraph", "niche": "Specialty Coffee \u00b7 Colorado", "handle": "coffeegraph.colorado", "igHandle": "coffeegraph.colorado", "xHandle": "", "followers": "3,221 IG", "lastActive": "2026-12-13", "topic": "Week two of Holiday Coffee Tasting \u2014 familiar faces & new friends", "sourceUrl": "https://www.instagram.com/p/Dg5V753kakY/", "instagramUrl": "https://www.instagram.com/coffeegraph.colorado/", "xUrl": "", "comment": "Those tasting tables look so warm \u2014 getting regulars and first-timers around the same pour-over is the best vibe.", "dm1": "Loved the Holiday Coffee Tasting photos! When new folks come by for a tasting, how do you turn them into Tuesday-morning regulars? I build minimal Apple/Google Wallet stamp cards (20-second rotating QR at the bar, plus an optional +1 bonus stamp whenever someone tags your latte on IG Stories). Worth a peek?", "dm2": "Put together a minimalist Coffeegraph Wallet card preview with an IG-story bonus stamp flow. Want me to drop the test link?", "followup4": "Hey Coffeegraph \u2014 bumping once in case weekend tastings kept you busy. Happy to share that minimal Wallet card mockup anytime.", "followup10": "Last check-in from me! Loved the holiday tasting vibes \u2014 ping me whenever if a phone-wallet stamp card fits.", "status": "todo", "notes": "Verified IG post 2026-12-13 | Colorado specialty coffee"}, {"id": "stamp_ig_05_blisspoint", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Blisspoint Bakery", "niche": "Custom Cake Studio \u00b7 Chicago IL", "handle": "blisspointbakery_chi", "igHandle": "blisspointbakery_chi", "xHandle": "", "followers": "5,775 IG", "lastActive": "2026-12-12", "topic": "Forty but Forever Young \u2014 two-tier burgundy vintage piping & gold", "sourceUrl": "https://www.instagram.com/p/Dg2xLBmkgBY/", "instagramUrl": "https://www.instagram.com/blisspointbakery_chi/", "xUrl": "", "comment": "That burgundy vintage piping with the gold detail is unreal \u2014 somebody's 40th got a proper showstopper.", "dm1": "Your burgundy 40th cake was stunning. One gap a lot of custom cake studios hit: clients love their cake, then forget who made it by next year's party. An Apple Wallet VIP card on their phone (stamp per order/tasting box + birthday lock-screen reminder) keeps you top of mind without ads. Ever considered something like that?", "dm2": "Mocked up a deep-burgundy & gold Blisspoint Wallet pass that matches your cake aesthetic. Want to see how it looks on a lock screen?", "followup4": "Quick bump here \u2014 happy to show you that Blisspoint Apple Wallet VIP pass if you want more repeat celebration bookings.", "followup10": "All good if holiday cake orders are non-stop! Reach out anytime in Q1 if you want a custom Wallet pass.", "status": "todo", "notes": "Verified IG post 2026-12-12 | Chicago celebration & wedding cake studio"}, {"id": "stamp_ig_06_cobysdogcafe", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Coby's Dog Cafe", "niche": "Dog Cafe & Events", "handle": "cobys.dog.cafe", "igHandle": "cobys.dog.cafe", "xHandle": "", "followers": "9,793 IG", "lastActive": "2026-12-09", "topic": "Collie & Sheltie Meetup on Friday Dec 18 (6-7:30PM)", "sourceUrl": "https://www.instagram.com/p/DgtKSIdOIiC/", "instagramUrl": "https://www.instagram.com/cobys.dog.cafe/", "xUrl": "", "comment": "Collie & Sheltie night is going to be pure fluff overload \u2014 love all the breed meetups you host!", "dm1": "That Collie & Sheltie meetup looks like the happiest hour in town. Do dog parents who come for meetups or pup cups get a stamp card yet? A paw-stamped Apple/Google Wallet pass (halfway treat gift + 6th visit free) turns one-off meetup guests into weekly regulars without making them install an app.", "dm2": "Made a Coby's Dog Cafe Wallet stamp pass with a paw stamp icon and a halfway pup-treat unlock. Want me to send the link so you can test it?", "followup4": "Hey Coby's team! Quick bump before Friday's Collie meetup \u2014 happy to send that paw-stamp Wallet pass preview if you want a look.", "followup10": "Last ping from me \u2014 have a blast at the Dec 18 meetup! Reach out anytime if you want a digital stamp card.", "status": "todo", "notes": "Verified IG post 2026-12-09 | Dog cafe hosting breed meetups"}, {"id": "stamp_ig_07_bakechicago", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "BAKE\u00b0 Chicago", "niche": "Neighborhood Bakery \u00b7 Wicker Park / Bucktown", "handle": "BakeChicago", "igHandle": "BakeChicago", "xHandle": "", "followers": "11K IG", "lastActive": "2026-12-08", "topic": "Time to get your holiday orders in \u2014 Wicker Park & Bucktown", "sourceUrl": "https://www.instagram.com/p/DgsOTqvEjXm/", "instagramUrl": "https://www.instagram.com/BakeChicago/", "xUrl": "", "comment": "Wicker Park holiday pastry orders are always dangerous for my willpower.", "dm1": "Hey BAKE\u00b0 crew! Once holiday preorders finish and Chicago freezes over in January, afternoon pastry trays can sit around. Ever thought about a phone-wallet stamp card where you can ping neighborhood regulars with 'double stamps 2\u20134 PM today' right on their lock screen?", "dm2": "Built a quick BAKE\u00b0 Wallet card sample with an afternoon double-stamp notification example. Want to test it on your phone?", "followup4": "Quick bump for the Wicker Park crew \u2014 happy to drop that sample BAKE\u00b0 Wallet pass whenever you have 30 seconds.", "followup10": "Hope holiday orders are flying out the door! Ping me in January if you ever want to test Wallet loyalty for cold Chicago afternoons.", "status": "todo", "notes": "Verified IG post 2026-12-08 | Chicago Wicker Park/Bucktown bakery"}, {"id": "stamp_ig_08_bebopldn", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "bebop London", "niche": "Hair & Nail Studio \u00b7 London UK", "handle": "bebopldn", "igHandle": "bebopldn", "xHandle": "", "followers": "11K IG", "lastActive": "2026-12-14", "topic": "Meet our new nail tech @eminom_nails joining the team", "sourceUrl": "https://www.instagram.com/p/Dg8QVIzg6VJ/", "instagramUrl": "https://www.instagram.com/bebopldn/", "xUrl": "", "comment": "Congrats @eminom_nails \u2014 having hair and nails together at bebop is going to make booking way too tempting!", "dm1": "Congrats on bringing @eminom_nails into bebop! Neat trick for filling a new nail chair fast: give your hair clients a shared Apple Wallet stamp card where booking their first manicure with her drops +2 bonus stamps straight onto their card. Zero app needed, and it reminds them at day 28 for refills.", "dm2": "Mocked up a bebop London Wallet pass combining hair + nails on one card. Happy to send the preview link if you want to scan it!", "followup4": "Hey bebop team, quick nudge \u2014 cross-stamping hair clients into your new nail chair works wonders on an Apple Wallet card. Want a peek?", "followup10": "Last check-in from me! Best of luck to @eminom_nails on the new chair \u2014 reach out anytime if you want a studio Wallet pass.", "status": "todo", "notes": "Verified IG post 2026-12-14 | London studio just added a nail tech"}, {"id": "stamp_ig_09_dorothyschicago", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Dorothy", "niche": "Cocktail Lounge & Bakery \u00b7 Chicago", "handle": "dorothyschicago", "igHandle": "dorothyschicago", "xHandle": "", "followers": "11K IG", "lastActive": "2026-12-10", "topic": "Holiday Pie Giveaway \u2014 win a holiday pie of your choice", "sourceUrl": "https://www.instagram.com/p/DgxdxHURto5/", "instagramUrl": "https://www.instagram.com/dorothyschicago/", "xUrl": "", "comment": "Over 115 comments on a pie giveaway \u2014 Chicago takes its holiday pies seriously!", "dm1": "That pie giveaway got serious traction! One fun way to pull those 116 commenters back in during slow Jan/Feb weeks: an Apple Wallet loyalty pass with a built-in spin-wheel mystery bonus on visit #4 (zero app to download, works right off a table QR). Curious to see a mockup?", "dm2": "Made a vintage-toned Dorothy Wallet pass sample with a halfway mystery spin unlock. Want me to send the link so you can see it on your phone?", "followup4": "Quick bump, Dorothy team \u2014 happy to show you that Wallet pass + mystery spin demo if you're planning Q1 repeat promos.", "followup10": "Last note from me! Congrats on the pie giveaway traction \u2014 ping me anytime if you ever want a Wallet card for regulars.", "status": "todo", "notes": "Verified IG post 2026-12-10 | High engagement (116 comments) Chicago spot"}, {"id": "stamp_ig_10_farmersmilk", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Farmers Milk Cafe & Bakery", "niche": "Cafe & Bakery \u00b7 Illinois", "handle": "farmers.milk.chicago", "igHandle": "farmers.milk.chicago", "xHandle": "", "followers": "18K IG", "lastActive": "2026-12-15", "topic": "Home for Christmas in cake form \u2014 Bueno mousse cake", "sourceUrl": "https://www.instagram.com/p/Dg_J6k2pMBc/", "instagramUrl": "https://www.instagram.com/farmers.milk.chicago/", "xUrl": "", "comment": "Bueno mousse looking like fresh snow in cake form is unfair on a Tuesday morning.", "dm1": "That Bueno mousse Christmas cake looks crazy good. Quick question: when guests post photos of your cakes to their IG Stories, do you give them anything for it? We build Apple/Google Wallet stamp cards that automatically drop a +1 bonus stamp for story tags plus a free drink/slice on stamp 8.", "dm2": "Put together a clean Farmers Milk Wallet card demo with the IG-story bonus stamp flow built in. Want me to drop the test link?", "followup4": "Hey Farmers Milk team, quick bump \u2014 IG story bonus stamps on an Apple Wallet card are huge for photogenic caf\u00e9s like yours. Want to see?", "followup10": "Last ping from me! Wishing you a packed Christmas cake week \u2014 reach out anytime if you want to try a Wallet stamp card.", "status": "todo", "notes": "Verified IG post 2026-12-15 | Illinois cafe & bakery"}, {"id": "stamp_ig_11_fellowbarber", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Fellow Barber", "niche": "Barbershop \u00b7 NYC & SF", "handle": "fellowbarber", "igHandle": "fellowbarber", "xHandle": "", "followers": "20K IG", "lastActive": "2026-12-10", "topic": "Skip the socks \u2014 gift a beard trim, straight razor shave or facial", "sourceUrl": "https://www.instagram.com/p/DgxX9MWgLp3/", "instagramUrl": "https://www.instagram.com/fellowbarber/", "xUrl": "", "comment": "A proper straight-razor shave beats holiday socks ten times out of ten.", "dm1": "'Skip the socks' is such a clean angle. When guys come in this month using a gift card or holiday trim, how do you make sure they rebook at Fellow 4 weeks later instead of a random corner shop? An Apple Wallet stamp card at checkout (free beard balm halfway, day-28 lock-screen nudge) works great.", "dm2": "Built a crisp Fellow Barber Wallet pass mockup with a halfway grooming perk + 28-day rebook reminder. Want to check it out on your phone?", "followup4": "Quick bump for the Fellow team \u2014 happy to share that Apple Wallet barber pass preview if you're thinking about Q1 retention.", "followup10": "No worries if December chairs are non-stop! Ping me anytime in the new year if a zero-app Wallet stamp card fits your shops.", "status": "todo", "notes": "Verified IG post 2026-12-10 | NYC/SF neighborhood barbershop"}, {"id": "stamp_ig_12_cuveecoffee", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Cuv\u00e9e Coffee", "niche": "Coffee Bar & Roaster \u00b7 Austin TX", "handle": "cuveecoffee", "igHandle": "cuveecoffee", "xHandle": "", "followers": "22K IG", "lastActive": "2026-12-13", "topic": "It's 5 o'clock somewhere \u2014 coffee, beer, wine & Sputnik at Cuv\u00e9e Coffee Bar", "sourceUrl": "https://www.instagram.com/p/Dg5rjTqzU65/", "instagramUrl": "https://www.instagram.com/cuveecoffee/", "xUrl": "", "comment": "Morning cortado and 5pm Sputnik at the exact same bar \u2014 East 6th nailed it.", "dm1": "Coffee bar in the morning, Austin Beerworks Sputnik at 5pm is a great combo. Are your Austin bars using any Wallet stamp card yet? Morning regulars love collecting 1-tap stamps in Apple Wallet \u2014 and you can send a quiet 3pm double-stamp nudge to pull them back for afternoon pours too.", "dm2": "Mocked up a Cuv\u00e9e Coffee Bar Wallet card with an afternoon double-stamp trigger. Want me to send the link so you can test it?", "followup4": "Hey Austin crew, quick nudge \u2014 still have that Cuv\u00e9e Wallet stamp pass ready if you want to see how it looks in Apple Wallet.", "followup10": "Last check-in from me! Keep pouring great espresso and Sputniks \u2014 reach out anytime if you want a Wallet stamp card.", "status": "todo", "notes": "Verified IG post 2026-12-13 | Austin coffee bar + evening drinks"}, {"id": "stamp_ig_13_ruffians", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Ruffians", "niche": "Barbershop \u00b7 London & Edinburgh UK", "handle": "ruffians", "igHandle": "ruffians", "xHandle": "", "followers": "23K IG", "lastActive": "2026-12-15", "topic": "Festive opening hours & last shipping dates before Christmas", "sourceUrl": "https://www.instagram.com/p/Dg-j-92IlK6/", "instagramUrl": "https://www.instagram.com/ruffians/", "xUrl": "", "comment": "Handy festive hours heads-up \u2014 always good knowing last cut times before Christmas week.", "dm1": "Cheers for posting the festive hours! Looking ahead to quieter January diaries, do your London & Edinburgh shops use a digital stamp card? Adding a 'bring a mate (+2 bonus stamps)' + 4-week trim reminder straight inside clients' Apple Wallet gets regulars rebooking without downloading an app.", "dm2": "Put together a clean matte-charcoal Ruffians Wallet card preview with a 'Bring a mate (+2 stamps)' flow. Want me to drop the test link?", "followup4": "Quick bump for the Ruffians crew \u2014 happy to send that custom Wallet barbershop card over if you'd like to test it before Jan.", "followup10": "Last ping from me! Wishing all your London & Edinburgh shops a cracking Christmas rush.", "status": "todo", "notes": "Verified IG post 2026-12-15 | UK independent barbershop"}, {"id": "stamp_ig_14_publicanqualitybread", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Publican Quality Bread", "niche": "Artisan Bakery \u00b7 Chicago IL", "handle": "publicanqualitybread", "igHandle": "publicanqualitybread", "xHandle": "", "followers": "23K IG", "lastActive": "2026-12-15", "topic": "Final day to order holiday sweets \u2014 Fruitcake, Panettone, Stollen & Cookie Box", "sourceUrl": "https://www.instagram.com/p/Dg-m0qNl5pO/", "instagramUrl": "https://www.instagram.com/publicanqualitybread/", "xUrl": "", "comment": "Publican Panettone and Stollen never miss \u2014 glad folks got the last-day reminder.", "dm1": "Saw the final-day Stollen & Panettone post! For neighborhood folks who pick up sourdough loaves every week, do you run a counter stamp card? A rotating 20-second QR at the register puts a Publican stamp card right into their Apple/Google Wallet (10th loaf or coffee free, zero app download).", "dm2": "Mocked up a Publican Quality Bread Wallet card (dark green & cream) with an afternoon sourdough double-stamp perk. Want the preview link?", "followup4": "Hey PQB team \u2014 bumping once in case holiday baking kept DMs buried. Happy to send that sample Wallet loaf card anytime.", "followup10": "Last check-in! Hope all those Stollen and Panettone boxes flew out today.", "status": "todo", "notes": "Verified IG post 2026-12-15 | Chicago artisan bakery"}, {"id": "stamp_ig_15_sourduckmarket", "batch": "today", "deal": "stamp-card", "platform": "instagram", "name": "Sour Duck Market", "niche": "Bakery & Cafe \u00b7 Austin TX", "handle": "sourduckmarket", "igHandle": "sourduckmarket", "xHandle": "", "followers": "25K IG", "lastActive": "2026-12-14", "topic": "Pepper-menta Hot Chocolate seasonal drink", "sourceUrl": "https://www.instagram.com/p/Dg6YJauomjR/", "instagramUrl": "https://www.instagram.com/sourduckmarket/", "xUrl": "", "comment": "Pepper-menta Hot Chocolate sounds dangerously cozy for a chilly East Austin morning.", "dm1": "That Pepper-menta Hot Chocolate looks awesome. Quick question for your East Manor cafe crew: for morning pastry + coffee regulars, have you tried a phone-wallet stamp card (halfway cookie treat, 10th coffee free, right next to Apple Pay)? Makes casual weekend visitors show up on weekdays too.", "dm2": "Made a quick Sour Duck Wallet card preview so you can scan it on your phone and see how morning pastry regulars would use it. Want me to send it?", "followup4": "Quick bump for the Sour Duck crew \u2014 happy to drop that sample Apple Wallet stamp card here if you're curious.", "followup10": "Last note from me! Enjoy the holiday pastry rush in East Austin.", "status": "todo", "notes": "Verified IG post 2026-12-14 | Austin bakery & cafe"}]};
+const STORAGE_KEY = 'dm_queue_outreach_2026_12_13';
+
+const state = {
+  leads: [],
+  deal: 'all',
+  platform: 'all',
+  onlyPending: true,
+  selectedId: null,
+  msgField: 'dm1',
+  saveTimer: null
+};
+
+const els = {
+  progressText: document.getElementById('progressText'),
+  leadList: document.getElementById('leadList'),
+  onlyPending: document.getElementById('onlyPending'),
+  composer: document.getElementById('composer'),
+  emptyState: document.getElementById('emptyState'),
+  emptyTitle: document.getElementById('emptyTitle'),
+  emptyMeta: document.getElementById('emptyMeta'),
+  leadPlatform: document.getElementById('leadPlatform'),
+  leadName: document.getElementById('leadName'),
+  leadHandleLink: document.getElementById('leadHandleLink'),
+  leadRole: document.getElementById('leadRole'),
+  leadStatus: document.getElementById('leadStatus'),
+  leadWhy: document.getElementById('leadWhy'),
+  messageInput: document.getElementById('messageInput'),
+  charCount: document.getElementById('charCount'),
+  btnCopyOpen: document.getElementById('btnCopyOpen'),
+  btnMarkSent: document.getElementById('btnMarkSent'),
+  btnSkip: document.getElementById('btnSkip'),
+  btnCopyVideo: document.getElementById('btnCopyVideo'),
+  feedbackLine: document.getElementById('feedbackLine'),
+  btnShowAll: document.getElementById('btnShowAll'),
+  btnReset: document.getElementById('btnReset'),
+  btnResetFromEmpty: document.getElementById('btnResetFromEmpty'),
+  importDialog: document.getElementById('importDialog'),
+  btnImportOpen: document.getElementById('btnImportOpen'),
+  btnImportClose: document.getElementById('btnImportClose'),
+  importForm: document.getElementById('importForm'),
+  importInput: document.getElementById('importInput'),
+  replaceExisting: document.getElementById('replaceExisting'),
+  importFeedback: document.getElementById('importFeedback')
+};
+
+function isSentStatus(st) {
+  return st === 'sent' || st === 'dm1_sent' || st === 'followup_sent' || st === 'replied' || st === 'booked';
+}
+
+function isSkippedStatus(st) {
+  return st === 'skip' || st === 'skipped';
+}
+
+function isPendingStatus(st) {
+  return !isSentStatus(st) && !isSkippedStatus(st);
+}
+
+function normalizePlatform(p) {
+  const low = String(p || '').toLowerCase();
+  return low === 'ig' || low === 'instagram' ? 'instagram' : 'x';
+}
+
+function normalizeUrl(raw) {
+  if (!raw) return '';
+  const stripped = String(raw).replace(/^(?:ytapp|igapp|xapp):\/*/i, '').trim();
+  return /^https?:\/\//i.test(stripped) ? stripped : `https://${stripped}`;
+}
+
+function resolveSocialUrl(rawUrl, kind) {
+  const httpsUrl = normalizeUrl(rawUrl);
+  if (!httpsUrl) return '';
+  const ua = navigator.userAgent || '';
+  const isWindows = /Windows/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  const isWebView = isAndroid && /\bwv\b/i.test(ua);
+
+  if (isWindows) {
+    if (kind === 'instagram') return `igapp:${httpsUrl}`;
+    if (kind === 'x') return `xapp:${httpsUrl}`;
+    if (kind === 'youtube') return `ytapp:${httpsUrl}`;
+  }
+  if (isAndroid && !isWebView) {
+    const cleanNoProto = httpsUrl.replace(/^https?:\/\//i, '');
+    const encFallback = encodeURIComponent(httpsUrl);
+    if (kind === 'instagram') {
+      return `intent://${cleanNoProto}#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encFallback};end`;
+    }
+    if (kind === 'x') {
+      return `intent://${cleanNoProto}#Intent;package=com.twitter.android;scheme=https;S.browser_fallback_url=${encFallback};end`;
+    }
+    if (kind === 'youtube') {
+      return `intent://${cleanNoProto}#Intent;package=com.google.android.youtube;scheme=https;S.browser_fallback_url=${encFallback};end`;
+    }
+  }
+  return httpsUrl;
+}
+
+function leadTargetUrl(lead) {
+  const plat = normalizePlatform(lead.platform);
+  if (plat === 'instagram') {
+    const h = (lead.igHandle || lead.handle || '').replace(/^@/, '');
+    const raw = lead.instagramUrl || (h ? `https://www.instagram.com/${h}/` : lead.dmUrl);
+    return resolveSocialUrl(raw, 'instagram');
+  }
+  const h = (lead.xHandle || lead.handle || '').replace(/^@/, '');
+  const raw = lead.xUrl || (h ? `https://x.com/${h}` : lead.dmUrl);
+  return resolveSocialUrl(raw, 'x');
+}
+
+function leadHandleDisplay(lead) {
+  const plat = normalizePlatform(lead.platform);
+  if (plat === 'instagram') return (lead.igHandle || lead.handle || '').replace(/^@/, '');
+  return (lead.xHandle || lead.handle || '').replace(/^@/, '');
+}
+
+function getLeadMessage(lead, field) {
+  if (!lead) return '';
+  if (field === 'dm1') return lead.dm1 ?? lead.message ?? '';
+  return lead[field] || lead.dm1 || lead.message || '';
+}
+
+function setLeadMessage(lead, field, value) {
+  if (!lead) return;
+  lead[field] = value;
+  if (field === 'dm1') lead.message = value;
+}
+
+function filteredLeads() {
+  return state.leads.filter((lead) => {
+    if (state.deal !== 'all' && lead.deal !== state.deal) return false;
+    if (state.platform !== 'all' && normalizePlatform(lead.platform) !== state.platform) return false;
+    if (state.onlyPending && !isPendingStatus(lead.status)) return false;
+    return true;
+  });
+}
+
+function selectedLead() {
+  return state.leads.find((l) => l.id === state.selectedId) || null;
+}
+
+function ensureValidSelection() {
+  const visible = filteredLeads();
+  if (visible.length === 0) {
+    state.selectedId = null;
+    return;
+  }
+  if (!visible.some((l) => l.id === state.selectedId)) {
+    state.selectedId = visible[0].id;
+  }
+}
+
+function updateProgress() {
+  const total = state.leads.length;
+  const sent = state.leads.filter((l) => isSentStatus(l.status)).length;
+  els.progressText.textContent = `${sent} / ${total} sent`;
+}
+
+function renderList() {
+  const visible = filteredLeads();
+  els.leadList.innerHTML = '';
+
+  for (const lead of visible) {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `lead-row${lead.id === state.selectedId ? ' is-selected' : ''}`;
+    btn.addEventListener('click', () => {
+      state.selectedId = lead.id;
+      els.feedbackLine.textContent = '';
+      render();
+    });
+
+    const plat = normalizePlatform(lead.platform);
+    const platformLabel = plat === 'instagram' ? 'IG' : 'X';
+    const dealTag = 'Stamp Card';
+    const statusClass = isSentStatus(lead.status) ? ' is-sent' : isSkippedStatus(lead.status) ? ' is-skipped' : '';
+    const handleTxt = leadHandleDisplay(lead);
+
+    btn.innerHTML = `
+      <span class="platform-code">${platformLabel}</span>
+      <div class="lead-row-main">
+        <div class="lead-row-top">
+          <span class="lead-row-name"></span>
+        </div>
+        <div class="lead-row-sub"></div>
+      </div>
+      <span class="status-dot${statusClass}" title="${lead.status}"></span>
+    `;
+    btn.querySelector('.lead-row-name').textContent = lead.name;
+    btn.querySelector('.lead-row-sub').textContent = `@${handleTxt} · ${dealTag}`;
+
+    li.appendChild(btn);
+    els.leadList.appendChild(li);
+  }
+}
+
+function renderFocus() {
+  const lead = selectedLead();
+  if (!lead) {
+    els.composer.hidden = true;
+    els.emptyState.hidden = false;
+    const sentCount = state.leads.filter((l) => isSentStatus(l.status)).length;
+    els.emptyTitle.textContent = state.onlyPending ? 'No pending leads here' : 'No leads in queue';
+    els.emptyMeta.textContent = `${sentCount} of ${state.leads.length} marked sent.`;
+    return;
+  }
+
+  els.emptyState.hidden = true;
+  els.composer.hidden = false;
+
+  const plat = normalizePlatform(lead.platform);
+  const dealLabel = 'Stamp Card';
+  const handleTxt = leadHandleDisplay(lead);
+
+  els.leadPlatform.textContent = `${plat === 'instagram' ? 'Instagram' : 'X'} · ${dealLabel}`;
+  els.leadName.textContent = lead.name;
+  els.leadHandleLink.textContent = `@${handleTxt}`;
+  els.leadHandleLink.href = leadTargetUrl(lead);
+
+  const metaParts = [lead.niche || lead.role, lead.followers, lead.lastActive].filter(Boolean);
+  els.leadRole.textContent = metaParts.join(' · ');
+
+  const statusText = isSentStatus(lead.status) ? 'Sent' : isSkippedStatus(lead.status) ? 'Skipped' : 'Pending';
+  els.leadStatus.textContent = statusText;
+  els.leadStatus.className = `lead-status${isSentStatus(lead.status) ? ' is-sent' : ''}`;
+
+  const srcKind = /youtu/i.test(lead.sourceUrl) ? 'youtube' : (/instagram\.com/i.test(lead.sourceUrl) ? 'instagram' : (/(?:x|twitter)\.com/i.test(lead.sourceUrl) ? 'x' : ''));
+  const srcUrl = lead.sourceUrl ? resolveSocialUrl(lead.sourceUrl, srcKind) : '';
+  const whyParts = [];
+  if (lead.topic) whyParts.push(`Topic: ${lead.topic}`);
+  if (lead.why) whyParts.push(lead.why);
+  else if (lead.notes) whyParts.push(lead.notes);
+
+  els.leadWhy.innerHTML = '';
+  if (whyParts.length || srcUrl) {
+    els.leadWhy.hidden = false;
+    if (whyParts.length) {
+      els.leadWhy.appendChild(document.createTextNode(whyParts.join(' | ')));
+    }
+    if (srcUrl) {
+      if (whyParts.length) els.leadWhy.appendChild(document.createTextNode(' · '));
+      const a = document.createElement('a');
+      a.href = srcUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = lead.lastActive ? `Recent Post (${lead.lastActive})` : 'Recent Post';
+      els.leadWhy.appendChild(a);
+    }
+  } else {
+    els.leadWhy.hidden = true;
+  }
+
+  const msgVal = getLeadMessage(lead, state.msgField);
+  if (els.messageInput.value !== msgVal) {
+    els.messageInput.value = msgVal;
+  }
+  els.charCount.textContent = `${els.messageInput.value.length} chars`;
+  els.btnCopyOpen.textContent = (state.msgField === 'comment' && lead.sourceUrl) ? 'Copy & Open Post' : 'Copy & Open DM';
+  els.btnCopyVideo.hidden = !(lead.clipPath || lead.sourceUrl);
+}
+
+function render() {
+  ensureValidSelection();
+  updateProgress();
+  renderList();
+  renderFocus();
+}
+
+function loadEmbeddedLeads() {
+  const embedded = (window.__EMBEDDED_LEADS__ && window.__EMBEDDED_LEADS__.leads) || [];
+  const todayOnly = embedded.some((l) => l.batch) ? embedded.filter((l) => l.batch === 'today') : embedded;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && Array.isArray(saved) && saved.length) {
+      const savedMap = new Map(saved.map((l) => [l.id, l]));
+      const merged = todayOnly.map((l) => (savedMap.has(l.id) ? { ...l, ...savedMap.get(l.id) } : { ...l }));
+      const extra = saved.filter((l) => !todayOnly.some((t) => t.id === l.id));
+      return [...merged, ...extra];
+    }
+  } catch {}
+  return todayOnly.map((l) => ({ ...l }));
+}
+
+async function fetchLeads() {
+  if (location.protocol === 'file:' || window.__EMBEDDED_LEADS__) {
+    state.leads = loadEmbeddedLeads();
+    render();
+    return;
+  }
+  const res = await fetch('/api/leads?batch=today', { cache: 'no-store' });
+  const data = await res.json();
+  state.leads = data.leads || [];
+  render();
+}
+
+async function patchLead(id, patch) {
+  if (location.protocol === 'file:' || window.__EMBEDDED_LEADS__) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.leads));
+    } catch {}
+    return { ok: true };
+  }
+  const res = await fetch(`/api/leads/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(patch)
+  });
+  return res.json();
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (_) {
+      // Fall through to execCommand fallback on file:// or restricted webviews
+    }
+  }
+  const tmp = document.createElement('textarea');
+  tmp.value = text;
+  tmp.setAttribute('readonly', '');
+  tmp.style.position = 'fixed';
+  tmp.style.top = '0';
+  tmp.style.left = '-9999px';
+  document.body.appendChild(tmp);
+  tmp.focus();
+  tmp.select();
+  tmp.setSelectionRange(0, tmp.value.length);
+  const ok = document.execCommand('copy');
+  document.body.removeChild(tmp);
+  if (!ok) {
+    els.messageInput.focus();
+    els.messageInput.select();
+    els.messageInput.setSelectionRange(0, els.messageInput.value.length);
+    if (!document.execCommand('copy')) {
+      throw new Error('Clipboard blocked');
+    }
+  }
+}
+
+function currentActionUrl(lead) {
+  if (state.msgField === 'comment' && lead.sourceUrl) {
+    const k = /instagram\.com/i.test(lead.sourceUrl) ? 'instagram' : (/(?:x|twitter)\.com/i.test(lead.sourceUrl) ? 'x' : '');
+    return resolveSocialUrl(lead.sourceUrl, k);
+  }
+  return leadTargetUrl(lead);
+}
+
+async function copyAndOpenCurrent() {
+  const lead = selectedLead();
+  if (!lead) return;
+  const text = els.messageInput.value;
+  const targetUrl = currentActionUrl(lead);
+  const handleTxt = leadHandleDisplay(lead);
+  const actionKind = state.msgField === 'comment' && lead.sourceUrl ? 'post' : `@${handleTxt}`;
+
+  try {
+    await copyText(text);
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    els.feedbackLine.classList.remove('is-error');
+    els.feedbackLine.textContent = `Copied ${state.msgField === 'comment' ? 'comment' : 'message'} & opened ${actionKind} — paste and send.`;
+  } catch (err) {
+    els.feedbackLine.classList.add('is-error');
+    els.feedbackLine.textContent = `Could not copy automatically (${err.message}). Copy from box manually.`;
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+  }
+}
+
+async function copyVideoPromptCurrent() {
+  const lead = selectedLead();
+  if (!lead) return;
+  const raw = lead.clipPath || normalizeUrl(lead.sourceUrl);
+  if (!raw) return;
+  const promptText = `Edit this video- ${raw}`;
+  try {
+    await copyText(promptText);
+    els.feedbackLine.classList.remove('is-error');
+    els.feedbackLine.textContent = `Copied: ${promptText}`;
+  } catch (err) {
+    els.feedbackLine.classList.add('is-error');
+    els.feedbackLine.textContent = `Copy failed: ${err.message}`;
+  }
+}
+
+async function setStatusAndAdvance(nextStatus) {
+  const lead = selectedLead();
+  if (!lead) return;
+
+  const visibleBefore = filteredLeads();
+  const idx = visibleBefore.findIndex((l) => l.id === lead.id);
+  const nextCandidate = visibleBefore[idx + 1] || visibleBefore[0] || null;
+
+  const isLocalFile = location.protocol === 'file:' || Boolean(window.__EMBEDDED_LEADS__);
+  const storedStatus = isLocalFile ? nextStatus : (nextStatus === 'sent' ? 'dm1_sent' : 'skip');
+
+  lead.status = storedStatus;
+  setLeadMessage(lead, state.msgField, els.messageInput.value);
+  await patchLead(lead.id, { status: storedStatus, [state.msgField]: els.messageInput.value });
+
+  if (nextCandidate && nextCandidate.id !== lead.id) {
+    state.selectedId = nextCandidate.id;
+  }
+  const handleTxt = leadHandleDisplay(lead);
+  els.feedbackLine.classList.remove('is-error');
+  els.feedbackLine.textContent = nextStatus === 'sent' ? `Marked @${handleTxt} sent.` : `Skipped @${handleTxt}.`;
+  render();
+}
+
+function splitCsvRow(line) {
+  const fields = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      fields.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  fields.push(cur.trim());
+  return fields;
+}
+
+function parseCsvLines(raw) {
+  const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length === 0) return [];
+  const rows = [];
+  for (let i = 0; i < lines.length; i++) {
+    const parts = splitCsvRow(lines[i]);
+    if (i === 0 && parts[0].toLowerCase() === 'platform') continue;
+    if (parts.length < 3) continue;
+    rows.push({
+      id: `imp_${Date.now()}_${i}`,
+      batch: 'today',
+      deal: 'automates',
+      platform: normalizePlatform(parts[0]),
+      name: parts[1],
+      handle: parts[2].replace(/^@/, ''),
+      niche: parts[3] || '',
+      notes: parts[4] || '',
+      dm1: parts[5] || '',
+      status: 'todo'
+    });
+  }
+  return rows;
+}
+
+document.querySelectorAll('[data-deal]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('[data-deal]').forEach((t) => t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    state.deal = tab.dataset.deal;
+    els.feedbackLine.textContent = '';
+    render();
+  });
+});
+
+document.querySelectorAll('[data-platform]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('[data-platform]').forEach((t) => t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    state.platform = tab.dataset.platform;
+    els.feedbackLine.textContent = '';
+    render();
+  });
+});
+
+document.querySelectorAll('[data-msg]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('[data-msg]').forEach((t) => t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    state.msgField = tab.dataset.msg;
+    renderFocus();
+  });
+});
+
+els.onlyPending.addEventListener('change', () => {
+  state.onlyPending = els.onlyPending.checked;
+  render();
+});
+
+els.btnShowAll.addEventListener('click', () => {
+  state.onlyPending = false;
+  els.onlyPending.checked = false;
+  render();
+});
+
+els.messageInput.addEventListener('input', () => {
+  const lead = selectedLead();
+  if (!lead) return;
+  setLeadMessage(lead, state.msgField, els.messageInput.value);
+  els.charCount.textContent = `${els.messageInput.value.length} chars`;
+  clearTimeout(state.saveTimer);
+  state.saveTimer = setTimeout(() => {
+    patchLead(lead.id, { [state.msgField]: els.messageInput.value });
+  }, 350);
+});
+
+els.btnCopyOpen.addEventListener('click', copyAndOpenCurrent);
+els.btnMarkSent.addEventListener('click', () => setStatusAndAdvance('sent'));
+els.btnSkip.addEventListener('click', () => setStatusAndAdvance('skipped'));
+els.btnCopyVideo.addEventListener('click', copyVideoPromptCurrent);
+
+async function resetQueue() {
+  if (location.protocol === 'file:' || window.__EMBEDDED_LEADS__) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    state.leads = loadEmbeddedLeads().map((l) => ({ ...l, status: 'todo' }));
+    els.onlyPending.checked = true;
+    state.onlyPending = true;
+    els.feedbackLine.classList.remove('is-error');
+    els.feedbackLine.textContent = 'Queue reset to pending.';
+    render();
+    return;
+  }
+  for (const lead of state.leads) {
+    if (lead.status !== 'todo') {
+      lead.status = 'todo';
+      await patchLead(lead.id, { status: 'todo' });
+    }
+  }
+  els.onlyPending.checked = true;
+  state.onlyPending = true;
+  els.feedbackLine.classList.remove('is-error');
+  els.feedbackLine.textContent = 'Queue reset to pending.';
+  render();
+}
+
+els.btnReset.addEventListener('click', resetQueue);
+els.btnResetFromEmpty.addEventListener('click', resetQueue);
+
+els.btnImportOpen.addEventListener('click', () => {
+  els.importFeedback.textContent = '';
+  els.importDialog.showModal();
+});
+els.btnImportClose.addEventListener('click', () => els.importDialog.close());
+
+els.importForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const raw = els.importInput.value.trim();
+  if (!raw) return;
+
+  let parsed = [];
+  try {
+    parsed = raw.startsWith('[') ? JSON.parse(raw) : parseCsvLines(raw);
+  } catch (err) {
+    els.importFeedback.classList.add('is-error');
+    els.importFeedback.textContent = `Invalid input: ${err.message}`;
+    return;
+  }
+
+  const normalized = parsed.map((p, idx) => ({
+    id: p.id || `imp_${Date.now()}_${idx}`,
+    batch: 'today',
+    deal: p.deal || 'automates',
+    platform: normalizePlatform(p.platform),
+    name: p.name || p.handle || 'Lead',
+    handle: (p.handle || '').replace(/^@/, ''),
+    niche: p.niche || p.role || '',
+    notes: p.notes || p.why || '',
+    dm1: p.dm1 || p.message || '',
+    status: 'todo'
+  }));
+
+  if (location.protocol === 'file:' || window.__EMBEDDED_LEADS__) {
+    state.leads = els.replaceExisting.checked ? normalized : [...normalized, ...state.leads];
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.leads)); } catch {}
+    els.importInput.value = '';
+    els.importDialog.close();
+    els.onlyPending.checked = true;
+    state.onlyPending = true;
+    els.feedbackLine.classList.remove('is-error');
+    els.feedbackLine.textContent = `Imported ${normalized.length} lead(s).`;
+    render();
+    return;
+  }
+
+  for (const item of normalized) {
+    await fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(item)
+    });
+  }
+  els.importInput.value = '';
+  els.importDialog.close();
+  els.onlyPending.checked = true;
+  state.onlyPending = true;
+  els.feedbackLine.classList.remove('is-error');
+  els.feedbackLine.textContent = `Imported ${normalized.length} lead(s).`;
+  await fetchLeads();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (els.importDialog.open) return;
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'Enter') {
+    e.preventDefault();
+    setStatusAndAdvance('sent');
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    copyAndOpenCurrent();
+  }
+});
+
+fetchLeads();
+
+</script>
+</body>
+</html>
